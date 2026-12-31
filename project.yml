@@ -1,0 +1,54 @@
+name: Daynote
+options:
+  bundleIdPrefix: com.daynote
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_ALLOWED: YES
+    CODE_SIGNING_REQUIRED: NO
+targets:
+  Daynote:
+    type: application
+    platform: macOS
+    sources:
+      - path: Daynote
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daynote.macos
+        PRODUCT_NAME: Daynote
+        INFOPLIST_FILE: Daynote/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Daynote/Daynote.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        INFOPLIST_KEY_CFBundleDisplayName: Daynote
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
+        INFOPLIST_KEY_NSHumanReadableCopyright: Copyright © 2026 Daynote
+    entitlements:
+      path: Daynote/Daynote.entitlements
+    scheme:
+      testTargets:
+        - DaynoteTests
+  DaynoteTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - DaynoteTests
+    dependencies:
+      - target: Daynote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daynote.macos.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Daynote.app/Contents/MacOS/Daynote"
+        BUNDLE_LOADER: "$(TEST_HOST)"
